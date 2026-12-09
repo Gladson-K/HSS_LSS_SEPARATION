@@ -1,0 +1,23 @@
+{
+  "name": "HeartLungSound NAS",
+  "slug": "HeartLungSound_NAS_Separation",
+  "repo": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+  "tagline": "Heart/lung sound separation research",
+  "description": "Experimental wavelet/deep-learning prototype for heart and lung sound separation.",
+  "version": "0.1.0",
+  "stack": [
+    "Python",
+    "PyTorch",
+    "NAS"
+  ],
+  "safety": "Health research prototype; not a medical device. Synthetic data only.",
+  "checks": [
+    "python -m pytest -q",
+    "python -c 'import numpy'"
+  ],
+  "links": {
+    "Repository": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+    "README": "https://github.com/Gladson-K/HSS_LSS_SEPARATION#readme"
+  },
+  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+}
