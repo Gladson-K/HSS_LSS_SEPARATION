@@ -1,0 +1,21 @@
+{
+  "name": "HSS/LSS Separation SIG",
+  "slug": "Heart_Lung_Sound_Separation_SIG",
+  "repo": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+  "tagline": "Heart and lung sound separation study group",
+  "description": "Research notebooks and code for heart/lung sound separation.",
+  "version": "0.1.0",
+  "stack": [
+    "Python",
+    "Signal",
+    "Research"
+  ],
+  "safety": "Health research prototype; synthetic data only.",
+  "checks": [
+    "python -m pytest -q"
+  ],
+  "links": {
+    "Repository": "https://github.com/Gladson-K/HSS_LSS_SEPARATION"
+  },
+  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+}

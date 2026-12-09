@@ -1,0 +1,37 @@
+# Sensitive data — never track
+
+# Auscultation audio and derived features may contain personal health data.
+Data Sets/
+Zipped Data Sets/
+archive/
+*.wav
+*.hea
+*.dat
+*.png
+*.jpg
+*.jpeg
+*.csv
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python / notebook caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/
