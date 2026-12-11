@@ -1,11 +1,20 @@
 import { useEffect, useState } from "react";
-import { Activity, Boxes, Github, HeartPulse, Server, Wind } from "lucide-react";
+import {
+  Activity,
+  BookOpen,
+  Boxes,
+  Github,
+  HeartPulse,
+  Server,
+  Wind,
+} from "lucide-react";
 import { Dashboard } from "./pages/Dashboard";
+import { UseCases } from "./pages/UseCases";
 import { ModelCatalog } from "./components/ModelCatalog";
 import { api } from "./lib/api";
 import type { HealthResponse } from "./lib/types";
 
-type Tab = "analyzer" | "models";
+type Tab = "analyzer" | "use-cases" | "models";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("analyzer");
@@ -56,6 +65,16 @@ export default function App() {
               <Activity className="h-4 w-4" /> Analyzer
             </button>
             <button
+              onClick={() => setTab("use-cases")}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
+                tab === "use-cases"
+                  ? "bg-brand-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" /> Use cases
+            </button>
+            <button
               onClick={() => setTab("models")}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
                 tab === "models"
@@ -100,7 +119,9 @@ export default function App() {
             (or <code className="rounded bg-black/30 px-1">docker compose up</code>).
           </div>
         )}
-        {tab === "analyzer" ? <Dashboard /> : <ModelCatalog />}
+        {tab === "analyzer" && <Dashboard />}
+        {tab === "use-cases" && <UseCases />}
+        {tab === "models" && <ModelCatalog />}
       </main>
 
       <footer className="mx-auto max-w-7xl px-4 py-8 text-center text-xs text-slate-500">

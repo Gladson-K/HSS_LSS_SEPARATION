@@ -54,6 +54,7 @@ class ModelInfo(BaseModel):
     name: str
     task: str
     source: str
+    repo_url: str | None = None
     license: str
     commercial_ok: bool
     parameters: str | None = None

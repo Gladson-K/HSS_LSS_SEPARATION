@@ -17,7 +17,118 @@
   ],
   "links": {
     "Repository": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
-    "README": "https://github.com/Gladson-K/HSS_LSS_SEPARATION#readme"
+    "README": "https://github.com/Gladson-K/HSS_LSS_SEPARATION#readme",
+    "Med-AI platform (local)": "http://127.0.0.1:8080",
+    "Platform API docs": "http://127.0.0.1:8000/docs"
   },
-  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+  "footer": "Read-only local console · synthetic/demo data only",
+  "domain": "Health & Bioscience",
+  "accent": "#f08f8f",
+  "use_cases": [
+    {
+      "title": "Auscultation review support",
+      "description": "Upload a heart/lung recording, separate HSS/LSS, inspect signal quality and diagnostic graphs. Research-only and not a diagnosis."
+    },
+    {
+      "title": "Open model selection",
+      "description": "Compare permissive audio and medical foundation models, review licences, and open each upstream GitHub repository."
+    },
+    {
+      "title": "Explainable research",
+      "description": "Use the graph navigator and grounded agent chat to inspect findings before any downstream use."
+    }
+  ],
+  "quick_start": "cd platform && docker compose up -d --build",
+  "models": [
+    {
+      "name": "NAS Raw-Audio Net",
+      "url": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+      "license": "MIT",
+      "note": "Project model — DARTS-searched 1D conv on raw waveform."
+    },
+    {
+      "name": "NAS Feature Net",
+      "url": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+      "license": "MIT",
+      "note": "Project model — wavelet-feature baseline."
+    },
+    {
+      "name": "JEV Joint-Embedding Model",
+      "url": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+      "license": "MIT",
+      "note": "Project model — joint embedding transformer head."
+    },
+    {
+      "name": "PANNs CNN14",
+      "url": "https://github.com/qiuqiangkong/audioset_tagging_cnn",
+      "license": "MIT / CC-BY-4.0",
+      "note": "Audio tagging and embedding backbone."
+    },
+    {
+      "name": "Audio Spectrogram Transformer",
+      "url": "https://github.com/YuanGongND/ast",
+      "license": "BSD-3-Clause",
+      "note": "AudioSet transfer backbone."
+    },
+    {
+      "name": "YAMNet",
+      "url": "https://github.com/tensorflow/models/tree/master/research/audioset/yamnet",
+      "license": "Apache-2.0",
+      "note": "Lightweight heart/breathing event classifier."
+    },
+    {
+      "name": "LAION CLAP",
+      "url": "https://github.com/LAION-AI/CLAP",
+      "license": "Apache-2.0",
+      "note": "Zero-shot audio/text embedding."
+    },
+    {
+      "name": "wav2vec 2.0",
+      "url": "https://github.com/facebookresearch/fairseq/tree/main/examples/wav2vec",
+      "license": "Apache-2.0",
+      "note": "Raw-waveform self-supervised encoder."
+    },
+    {
+      "name": "HuBERT",
+      "url": "https://github.com/facebookresearch/fairseq/tree/main/examples/hubert",
+      "license": "MIT",
+      "note": "Alternative waveform encoder."
+    },
+    {
+      "name": "BioGPT",
+      "url": "https://github.com/microsoft/BioGPT",
+      "license": "MIT",
+      "note": "Biomedical language model for grounded agent text."
+    },
+    {
+      "name": "Bio_ClinicalBERT",
+      "url": "https://github.com/EmilyAlsentzer/clinicalBERT",
+      "license": "MIT",
+      "note": "Clinical-note embedding model."
+    },
+    {
+      "name": "BiomedCLIP",
+      "url": "https://github.com/microsoft/BiomedCLIP",
+      "license": "MIT",
+      "note": "Biomedical image/text embedding."
+    },
+    {
+      "name": "TorchXRayVision",
+      "url": "https://github.com/ml-tooling/torchxrayvision",
+      "license": "Apache-2.0",
+      "note": "Chest X-ray pathology models."
+    },
+    {
+      "name": "MONAI",
+      "url": "https://github.com/Project-MONAI/MONAI",
+      "license": "Apache-2.0",
+      "note": "Medical imaging framework."
+    },
+    {
+      "name": "MedRAX",
+      "url": "https://github.com/bowang-lab/MedRAX",
+      "license": "Apache-2.0",
+      "note": "Chest X-ray reasoning agent reference."
+    }
+  ]
 }

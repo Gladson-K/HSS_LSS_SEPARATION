@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Boxes, Filter } from "lucide-react";
+import { Boxes, ExternalLink, Filter } from "lucide-react";
 import { api } from "@/lib/api";
 import type { ModelInfo } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card";
@@ -90,7 +90,20 @@ export function ModelCatalog() {
                 {m.parameters && <Badge>{m.parameters}</Badge>}
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-slate-400">{m.notes}</p>
-              <p className="mt-1 truncate text-[10px] text-slate-500">{m.source}</p>
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <p className="truncate text-[10px] text-slate-500">{m.source}</p>
+                {m.repo_url && (
+                  <a
+                    href={m.repo_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-[10px] text-brand-300 hover:bg-white/10"
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                    {m.repo_url.includes("github.com") ? "GitHub" : "Model page"}
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>

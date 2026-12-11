@@ -49,6 +49,7 @@ export interface ModelInfo {
   name: string;
   task: string;
   source: string;
+  repo_url: string | null;
   license: string;
   commercial_ok: boolean;
   parameters: string | null;

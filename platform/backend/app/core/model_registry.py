@@ -220,6 +220,32 @@ MODELS: list[ModelInfo] = [
 ]
 
 
+_REPO_URLS = {
+    "panns-cnn14": "https://github.com/qiuqiangkong/audioset_tagging_cnn",
+    "ast-audioset": "https://github.com/YuanGongND/ast",
+    "yamnet": "https://github.com/tensorflow/models/tree/master/research/audioset/yamnet",
+    "clap-htsat": "https://github.com/LAION-AI/CLAP",
+    "wav2vec2-base": "https://github.com/facebookresearch/fairseq/tree/main/examples/wav2vec",
+    "hubert-base": "https://github.com/facebookresearch/fairseq/tree/main/examples/hubert",
+    "audiotimm": "https://pypi.org/project/audiotimm/",
+    "biogpt": "https://github.com/microsoft/BioGPT",
+    "bio-clinicalbert": "https://github.com/EmilyAlsentzer/clinicalBERT",
+    "biomedclip": "https://github.com/microsoft/BiomedCLIP",
+    "torchxrayvision": "https://github.com/ml-tooling/torchxrayvision",
+    "monai": "https://github.com/Project-MONAI/MONAI",
+    "medrax": "https://github.com/bowang-lab/MedRAX",
+    "openmed-qwen-medvl": "https://huggingface.co/OpenMed/Qwen3.5-2B-MedVL",
+    "nas-raw-audio": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+    "nas-feature": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+    "jev-model": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+    "gnn-model": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+    "audio-transformer": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+}
+
+for _model in MODELS:
+    _model.repo_url = _REPO_URLS.get(_model.id)
+
+
 def list_models() -> list[ModelInfo]:
     return list(MODELS)
 
