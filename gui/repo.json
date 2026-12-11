@@ -17,5 +17,14 @@
   "links": {
     "Repository": "https://github.com/Gladson-K/HSS_LSS_SEPARATION"
   },
-  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+  "footer": "Read-only local console · synthetic/demo data only",
+  "domain": "Health & Bioscience",
+  "accent": "#f08f8f",
+  "use_cases": [
+    "Compare heart/lung separation experiments across the study-group notebooks.",
+    "Inspect signal-processing baselines, experiment plots, and model outputs.",
+    "Keep the work research-only; it is not a clinical or diagnostic tool."
+  ],
+  "quick_start": "python -m pytest -q",
+  "models": []
 }
