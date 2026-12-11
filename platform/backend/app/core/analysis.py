@@ -29,7 +29,8 @@ def get_analysis(analysis_id: str) -> AnalysisResponse | None:
 
 def run_analysis(raw: bytes | str, filename: str = "recording.wav") -> AnalysisResponse:
     settings = get_settings()
-    audio = ap.load_audio(raw, target_sr=settings.sample_rate)
+    audio = ap.load_audio(raw, target_sr=settings.sample_rate,
+                          max_seconds=settings.max_analysis_seconds)
     x, sr = audio.samples, audio.sample_rate
 
     hss, lss = ap.separate(x, sr, hss_band=settings.hss_band, lss_cutoff=settings.lss_cutoff)
