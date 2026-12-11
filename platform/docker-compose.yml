@@ -11,6 +11,11 @@ services:
       - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
       - OPENROUTER_MODEL=${OPENROUTER_MODEL:-meta-llama/llama-3.1-8b-instruct:free}
+      - DATA_SETS_DIR=/data
+      - MAX_ANALYSIS_SECONDS=${MAX_ANALYSIS_SECONDS:-30}
+    volumes:
+      # Original dataset, mounted read-only. Override DATA_SETS_DIR in .env if needed.
+      - "${DATA_SETS_DIR:-../../Heart_Lung_Sound_Separation_SIG/Data Sets}:/data:ro"
     ports:
       - "8000:8000"
     restart: unless-stopped
