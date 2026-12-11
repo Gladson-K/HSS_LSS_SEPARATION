@@ -3,6 +3,8 @@ import {
   Activity,
   BookOpen,
   Boxes,
+  Database,
+  FlaskConical,
   Github,
   HeartPulse,
   Server,
@@ -10,11 +12,13 @@ import {
 } from "lucide-react";
 import { Dashboard } from "./pages/Dashboard";
 import { UseCases } from "./pages/UseCases";
+import { DatasetPanel } from "./components/DatasetPanel";
+import { ExperimentsPanel } from "./components/ExperimentsPanel";
 import { ModelCatalog } from "./components/ModelCatalog";
 import { api } from "./lib/api";
 import type { HealthResponse } from "./lib/types";
 
-type Tab = "analyzer" | "use-cases" | "models";
+type Tab = "analyzer" | "dataset" | "experiments" | "use-cases" | "models";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("analyzer");
@@ -53,7 +57,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
+          <nav className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
             <button
               onClick={() => setTab("analyzer")}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
@@ -63,6 +67,26 @@ export default function App() {
               }`}
             >
               <Activity className="h-4 w-4" /> Analyzer
+            </button>
+            <button
+              onClick={() => setTab("dataset")}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
+                tab === "dataset"
+                  ? "bg-brand-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <Database className="h-4 w-4" /> Dataset
+            </button>
+            <button
+              onClick={() => setTab("experiments")}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
+                tab === "experiments"
+                  ? "bg-brand-600 text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              <FlaskConical className="h-4 w-4" /> Experiments
             </button>
             <button
               onClick={() => setTab("use-cases")}
@@ -120,6 +144,8 @@ export default function App() {
           </div>
         )}
         {tab === "analyzer" && <Dashboard />}
+        {tab === "dataset" && <DatasetPanel />}
+        {tab === "experiments" && <ExperimentsPanel />}
         {tab === "use-cases" && <UseCases />}
         {tab === "models" && <ModelCatalog />}
       </main>

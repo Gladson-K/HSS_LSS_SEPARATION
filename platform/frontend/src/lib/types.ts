@@ -50,11 +50,42 @@ export interface ModelInfo {
   task: string;
   source: string;
   repo_url: string | null;
+  paper_url: string | null;
+  weights_url: string | null;
+  fetch_hint: string | null;
   license: string;
   commercial_ok: boolean;
   parameters: string | null;
   modality: string;
   notes: string;
+}
+
+export interface DatasetGroup {
+  name: string;
+  count: number;
+}
+
+export interface DatasetFile {
+  name: string;
+  size_bytes: number;
+}
+
+export interface ExperimentStep {
+  name: string;
+  seconds: number;
+  peak: number;
+  rms: number;
+  hss_energy: number;
+  lss_energy: number;
+  finite: boolean;
+  extra: Record<string, number>;
+}
+
+export interface ExperimentResponse {
+  preset: string | null;
+  steps: ExperimentStep[];
+  total_seconds: number;
+  analysis: AnalysisResponse;
 }
 
 export interface AgentResponse {

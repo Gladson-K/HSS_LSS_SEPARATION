@@ -60,16 +60,16 @@ export function UploadPanel({
         </motion.div>
         <div>
           <p className="text-sm font-medium text-slate-200">
-            Drop a stethoscope recording or browse
+            Drop a stethoscope recording or video, or browse
           </p>
           <p className="text-xs text-slate-400">
-            WAV · MP3 · FLAC · OGG · M4A — up to 50 MB
+            Audio: WAV · MP3 · FLAC · OGG · M4A &nbsp;·&nbsp; Video: MP4 · MOV · MKV · WEBM · AVI — up to 50 MB
           </p>
         </div>
         <input
           ref={inputRef}
           type="file"
-          accept=".wav,.mp3,.flac,.ogg,.m4a,audio/*"
+          accept=".wav,.mp3,.flac,.ogg,.m4a,.mp4,.mov,.mkv,.webm,.avi,.m4v,audio/*,video/*"
           className="hidden"
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -82,7 +82,7 @@ export function UploadPanel({
           size="md"
         >
           <Activity className="h-4 w-4" />
-          {busy ? "Analyzing…" : "Select audio"}
+          {busy ? "Analyzing…" : "Select audio or video"}
         </Button>
         {error && (
           <p className="max-w-md rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300">

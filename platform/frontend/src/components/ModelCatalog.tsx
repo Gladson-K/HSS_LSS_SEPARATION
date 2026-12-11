@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Boxes, ExternalLink, Filter } from "lucide-react";
+import { Boxes, Copy, ExternalLink, FileText, Filter } from "lucide-react";
 import { api } from "@/lib/api";
 import type { ModelInfo } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card";
@@ -11,6 +11,7 @@ export function ModelCatalog() {
   const [models, setModels] = useState<ModelInfo[]>([]);
   const [modality, setModality] = useState("all");
   const [permissiveOnly, setPermissiveOnly] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => {
     api.models().then(setModels).catch(() => setModels([]));
@@ -26,6 +27,13 @@ export function ModelCatalog() {
     [models, modality, permissiveOnly],
   );
 
+  function copy(text: string) {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(text);
+      setTimeout(() => setCopied(null), 1500);
+    });
+  }
+
   return (
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
@@ -36,7 +44,7 @@ export function ModelCatalog() {
           <div>
             <CardTitle>Open-Source Model Catalog</CardTitle>
             <p className="text-xs text-slate-400">
-              Permissive (Apache/MIT/BSD) models available for fine-tuning
+              Click a model to open its repository / weights · manual, hash-verified fetch
             </p>
           </div>
         </div>
@@ -72,7 +80,18 @@ export function ModelCatalog() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-sm font-semibold text-slate-100">{m.name}</div>
+                  {m.repo_url ? (
+                    <a
+                      href={m.repo_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sm font-semibold text-slate-100 underline-offset-4 hover:text-brand-300 hover:underline"
+                    >
+                      {m.name}
+                    </a>
+                  ) : (
+                    <div className="text-sm font-semibold text-slate-100">{m.name}</div>
+                  )}
                   <div className="text-[11px] text-slate-400">{m.task}</div>
                 </div>
                 <Badge className="shrink-0">{m.modality}</Badge>
@@ -90,20 +109,51 @@ export function ModelCatalog() {
                 {m.parameters && <Badge>{m.parameters}</Badge>}
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-slate-400">{m.notes}</p>
-              <div className="mt-2 flex items-center justify-between gap-2">
-                <p className="truncate text-[10px] text-slate-500">{m.source}</p>
+
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 {m.repo_url && (
                   <a
                     href={m.repo_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-[10px] text-brand-300 hover:bg-white/10"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-[10px] text-brand-300 hover:bg-white/10"
                   >
                     <ExternalLink className="h-3 w-3" />
-                    {m.repo_url.includes("github.com") ? "GitHub" : "Model page"}
+                    {m.repo_url.includes("github.com") ? "Repository" : "Model page"}
+                  </a>
+                )}
+                {m.weights_url && m.weights_url !== m.repo_url && (
+                  <a
+                    href={m.weights_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-[10px] text-emerald-300 hover:bg-white/10"
+                  >
+                    <ExternalLink className="h-3 w-3" /> Weights
+                  </a>
+                )}
+                {m.paper_url && (
+                  <a
+                    href={m.paper_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-[10px] text-slate-300 hover:bg-white/10"
+                  >
+                    <FileText className="h-3 w-3" /> Paper
                   </a>
                 )}
               </div>
+
+              {m.fetch_hint && (
+                <button
+                  onClick={() => copy(m.fetch_hint!)}
+                  className="mt-2 inline-flex items-center gap-1 text-[10px] text-slate-500 hover:text-slate-300"
+                  title={m.fetch_hint}
+                >
+                  <Copy className="h-3 w-3" />
+                  {copied === m.fetch_hint ? "Copied!" : "Copy fetch command"}
+                </button>
+              )}
             </div>
           ))}
         </div>
