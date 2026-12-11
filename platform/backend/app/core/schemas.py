@@ -55,11 +55,47 @@ class ModelInfo(BaseModel):
     task: str
     source: str
     repo_url: str | None = None
+    paper_url: str | None = None
+    weights_url: str | None = None
+    fetch_hint: str | None = None
     license: str
     commercial_ok: bool
     parameters: str | None = None
     modality: str
     notes: str
+
+
+class DatasetGroup(BaseModel):
+    name: str
+    count: int
+
+
+class DatasetFile(BaseModel):
+    name: str
+    size_bytes: int
+
+
+class DatasetAnalyzeRequest(BaseModel):
+    group: str
+    filename: str
+
+
+class ExperimentStep(BaseModel):
+    name: str
+    seconds: float
+    peak: float
+    rms: float
+    hss_energy: float
+    lss_energy: float
+    finite: bool
+    extra: dict[str, float] = Field(default_factory=dict)
+
+
+class ExperimentResponse(BaseModel):
+    preset: str | None = None
+    steps: list[ExperimentStep]
+    total_seconds: float
+    analysis: AnalysisResponse
 
 
 class AgentRequest(BaseModel):
