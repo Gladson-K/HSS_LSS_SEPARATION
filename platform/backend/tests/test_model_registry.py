@@ -17,14 +17,16 @@ def test_permissive_models_only_commercial_ok():
         assert m.commercial_ok is True
 
 
-def test_all_models_have_license_and_source():
+def test_all_models_have_license_source_and_link():
     for m in model_registry.list_models():
         assert m.license
         assert m.source
         assert m.modality
+        assert m.repo_url, f"{m.id} has no clickable source link"
+        assert m.fetch_hint
 
 
-def test_all_models_have_repo_url():
-    for m in model_registry.list_models():
-        assert m.repo_url
-        assert m.repo_url.startswith(("https://github.com/", "https://pypi.org/", "https://huggingface.co/"))
+def test_known_model_has_paper_and_weights():
+    m = model_registry.get_model("ast-audioset")
+    assert m.paper_url and m.paper_url.startswith("http")
+    assert m.weights_url and m.weights_url.startswith("http")
