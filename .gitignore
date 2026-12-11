@@ -18,6 +18,7 @@ npm-debug.log*
 
 # Model weights / datasets
 models/finetuned_*/
+models/cache/
 *.pt
 *.pth
 *.onnx

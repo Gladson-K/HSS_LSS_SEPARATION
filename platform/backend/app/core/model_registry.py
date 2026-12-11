@@ -242,8 +242,40 @@ _REPO_URLS = {
     "audio-transformer": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
 }
 
+# Direct weight / model-card pages (Hugging Face or upstream).
+_WEIGHTS_URLS = {
+    "panns-cnn14": "https://zenodo.org/record/3987831",
+    "ast-audioset": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593",
+    "yamnet": "https://www.kaggle.com/models/google/yamnet",
+    "clap-htsat": "https://huggingface.co/laion/clap-htsat-fused",
+    "wav2vec2-base": "https://huggingface.co/facebook/wav2vec2-base",
+    "hubert-base": "https://huggingface.co/facebook/hubert-base-ls960",
+    "biogpt": "https://huggingface.co/microsoft/BioGPT",
+    "bio-clinicalbert": "https://huggingface.co/emilyalsentzer/Bio_ClinicalBERT",
+    "biomedclip": "https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+    "openmed-qwen-medvl": "https://huggingface.co/OpenMed/Qwen3.5-2B-MedVL",
+}
+
+# Paper / documentation links.
+_PAPER_URLS = {
+    "panns-cnn14": "https://arxiv.org/abs/1912.10211",
+    "ast-audioset": "https://arxiv.org/abs/2104.01778",
+    "yamnet": "https://arxiv.org/abs/1903.10172",
+    "clap-htsat": "https://arxiv.org/abs/2211.06687",
+    "wav2vec2-base": "https://arxiv.org/abs/2006.11477",
+    "hubert-base": "https://arxiv.org/abs/2106.07447",
+    "biogpt": "https://arxiv.org/abs/2007.15779",
+    "bio-clinicalbert": "https://arxiv.org/abs/1904.05342",
+    "biomedclip": "https://arxiv.org/abs/2303.00915",
+    "torchxrayvision": "https://arxiv.org/abs/2111.02177",
+    "medrax": "https://arxiv.org/abs/2501.09162",
+}
+
 for _model in MODELS:
-    _model.repo_url = _REPO_URLS.get(_model.id)
+    _model.repo_url = _REPO_URLS.get(_model.id) or _WEIGHTS_URLS.get(_model.id)
+    _model.weights_url = _WEIGHTS_URLS.get(_model.id)
+    _model.paper_url = _PAPER_URLS.get(_model.id)
+    _model.fetch_hint = f"python scripts/fetch_models.py --model {_model.id}"
 
 
 def list_models() -> list[ModelInfo]:

@@ -1,0 +1,9 @@
+{
+  "_comment": "Optional SHA-256 pins enforced by scripts/fetch_models.py. Format: {model_id: {relative_file_path: sha256}}. Add hashes before release; the fetcher warns when a model has no pins.",
+  "ast-audioset": {},
+  "wav2vec2-base": {},
+  "hubert-base": {},
+  "clap-htsat": {},
+  "bio-clinicalbert": {},
+  "biogpt": {}
+}
